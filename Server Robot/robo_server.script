@@ -1,0 +1,1170 @@
+def robo_server():
+  set_standard_analog_input_domain(0, 1)
+  set_standard_analog_input_domain(1, 1)
+  set_tool_analog_input_domain(0, 1)
+  set_tool_analog_input_domain(1, 1)
+  set_analog_outputdomain(0, 0)
+  set_analog_outputdomain(1, 0)
+  set_input_actions_to_default()
+  set_safety_mode_transition_hardness(1)
+  step_count_84567c73_407c_4f26_898c_6cdbe97b3d14 = 0.0
+  thread Step_Counter_Thread_51de653e_0b17_44a8_a609_754bc03f4aea():
+    while (True):
+      step_count_84567c73_407c_4f26_898c_6cdbe97b3d14 = step_count_84567c73_407c_4f26_898c_6cdbe97b3d14 + 1.0
+      sync()
+    end
+  end
+  run Step_Counter_Thread_51de653e_0b17_44a8_a609_754bc03f4aea()
+  set_gravity([0.0, 0.0, 9.82])
+  set_tool_communication(True, 1000000, 2, 1, 1.5, 3.5)
+  set_tool_output_mode(0)
+  set_tool_digital_output_mode(0, 1)
+  set_tool_digital_output_mode(1, 1)
+  set_tool_voltage(0)
+  set_tcp(p[0.0,0.0,0.015,0.0,0.0,0.0])
+  set_payload(0.04, [0.0, 0.0, 0.0])
+  global u54540u47112u51064_1=p[0.22360694759189187,-0.37794787458097523,0.4667846379749237,-1.7179974083029307E-4,2.2211767763124843,2.221562507887388]
+  # begin: URCap Installation Node
+  #   Source: ARCS, 2.1.2, AIRGATE ApS
+  #   Type: AIRGATE Robot Communication
+  # end: URCap Installation Node
+  # begin: URCap Installation Node
+  #   Source: OnRobot, 5.6.0, OnRobot A/S
+  #   Type: OnRobot 설정
+  if (False):
+  end
+  ON_BASE_SHIFT_FLOAT = 24
+  ON_BASE_SHIFT_INT = 24
+  ON_BASE_SHIFT_BOOL = 64
+  ON_COMMON_SHIFT_FLOAT = 12
+  ON_COMMON_SHIFT_INT = 0
+  ON_COMMON_SHIFT_BOOL = 1
+  ON_DEVICE_SHIFT_FLOAT = 3
+  ON_DEVICE_SHIFT_INT = 4
+  ON_DEVICE_SHIFT_BOOL = 7
+  ON_DI_SINGLE = 0
+  ON_DI_PRIMARY = 1
+  ON_DI_SECONDARY = 2
+  ON_DI_DUAL = 3
+  on_robot_type = 3
+  on_robot_cycle = 2.0
+  on_device_ip = "localhost"
+  on_device_socket_port = 51234
+  on_xmlrpc = rpc_factory("xmlrpc", "http://localhost:41414")
+  on_RPC = rpc_factory("xmlrpc", "http://127.0.0.1:31416")
+  ON_DEBUG_LOG = False
+  on_isMetric = True
+  on_toolConnector = True
+  on_ioqc = False
+  on_dual = False
+  on_computebox = False
+  on_gripper = [False, False, False]
+  on_ft = False
+  #======    OnRobot Globals    ======#
+  
+  ON_MATH_PI=3.141593
+  ON_ZEROPOSE=p[0.0,0.0,0.0,0.0,0.0,0.0]
+  ON_ZEROFRAME=p[0.0,0.0,0.0,0.0,0.0,0.0]
+  ON_ZERO3D=[0.0,0.0,0.0]
+  ON_ZERO6D=[0.0,0.0,0.0,0.0,0.0,0.0]
+  ON_ZERO8D=[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]
+  ON_FALSE3D=[False,False,False]
+  ON_FALSE6D=[False,False,False,False,False,False]
+  ON_FALSE8D=[False,False,False,False,False,False,False,False]
+  global on_return=0
+  on_speedL=ON_ZERO6D
+  on_speedBase=ON_ZERO6D
+  on_speedVect=ON_ZERO6D
+  on_speedExtra=ON_ZERO6D
+  on_speedDC=ON_ZERO6D
+  on_speedGecko=ON_ZERO6D
+  ON_DEVICE_ID_MISSING=0
+  ON_INIT_TIMEOUT=500
+  on_robot_TCP_offset=ON_ZEROFRAME
+  on_tcp_offset_actual=ON_ZEROFRAME
+  on_cog_actual=ON_ZEROFRAME
+  on_mass_actual=0.0
+  on_robot_mount=[0.0,0.0]
+  
+  #======    End of OnRobot Globals    ======#
+  #======    OnRobot Interface Messages    ======#
+  
+  on_devices_primary_log="OnRobot 장치"
+  on_devices_secondary_log="OnRobot 보조 장치"
+  on_device_error_title="OnRobot - 장치 오류"
+  on_install_error="OnRobot 설정이 올바르지 않습니다.<br>설치 탭의 OnRobot 설정 페이지에서 상태를 확인하십시오.<br>프로그램이 중지됐습니다."
+  on_device_missing="연결된 장치가 없습니다.<br>프로그램이 중지됐습니다."
+  ft_device_missing="연결된 OnRobot F/T 센서가 없습니다.<br>프로그램이 중지됐습니다."
+  cb_device_missing="연결된 OnRobot F/T 장치가 없습니다.<br>프로그램이 중지됐습니다."
+  hex_device_missing="연결된 HEX 센서가 없습니다.<br>프로그램이 중지됐습니다."
+  rg2ft_device_missing="연결된 RG2-FT 그리퍼가 없습니다.<br>프로그램이 중지됐습니다."
+  rg_device_missing="연결된 RG 그리퍼가 없습니다.<br>프로그램이 중지됐습니다."
+  vg_device_missing="연결된 VG 그리퍼가 없습니다.<br>프로그램이 중지됐습니다."
+  gg_device_missing="연결된 Gecko 그리퍼가 없습니다.<br>프로그램이 중지됐습니다."
+  sg_device_missing="연결된 Soft Gripper가 없습니다.<br>프로그램이 중지됐습니다."
+  tfg_device_missing="연결된 3FG 그리퍼가 없습니다.<br>프로그램이 중지됐습니다."
+  sdr_device_missing="연결된 OnRobot 샌더 센서가 없습니다.<br>프로그램이 중지됐습니다."
+  twofg_device_missing="연결된 2FG 그리퍼가 없습니다.<br>프로그램이 중지됐습니다."
+  vgp_device_missing="No VGP gripper connected.<br>Program halted."
+  on_xmlrpc_start_ip="OnRobot XML-RPC 서버에 연결:"
+  on_java_comm_error_textmsg_title="OnRobot - 통신 오류:"
+  on_java_comm_controlsocket_open_error="’javaSocket’ 소켓 열기에 실패했습니다."
+  on_java_comm_error_title="OnRobot - 통신 오류"
+  on_java_comm_socket_open_error="URCap와의 연결 시간을 초과했습니다.<br>설치 탭의 OnRobot 설정 페이지에서 상태를 확인하십시오.<br>프로그램이 중지됐습니다."
+  on_rtde_feed_error_textmsg_title="OnRobot - 통신 오류:"
+  on_rtde_feed_open_error_textmsg="’rtdeFeed’ 소켓 열기에 실패했습니다."
+  on_rtde_feed_error_title="OnRobot - 통신 오류"
+  on_rtde_feed_open_error="장치와의 연결 시간을 초과했습니다.<br>OnRobot 장치가 작동 중인지 확인하고 설치 탭의 OnRobot 설정 페이지에서 상태를 확인하십시오."
+  
+  #======    End of OnRobot Interface Messages    ======#
+  #======    OnRobot Interface    ======#
+  
+  on_portopened_javaSocket=False
+  on_rtde_feed_opened=False
+  on_dataRead_running=False
+  def on_error(status_flag,message,title,stop_var=False):
+  if(status_flag):
+  popup(message,title=title,error=True,blocking=False)
+  stop_var=True
+  end 
+  return stop_var
+  end 
+  def on_warning(status_flag,message,title,isPopupNeeded=False,is_shown=False):
+  if(status_flag):
+  if(not is_shown):
+  if(isPopupNeeded):
+  popup(message,title=title,warning=True,blocking=False)
+  else:
+  textmsg(title+": ",message)
+  end 
+  is_shown=True
+  end 
+  else:
+  is_shown=False
+  end 
+  return is_shown
+  end 
+  def on_missing():
+  popup(on_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def ft_missing():
+  popup(ft_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def cb_missing():
+  popup(ft_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def hex_missing():
+  popup(hex_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def rg2ft_missing():
+  popup(rg2ft_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def rg_missing():
+  popup(rg_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def vg_missing():
+  popup(vg_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def gg_missing():
+  popup(gg_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def sg_missing():
+  popup(sg_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def tfg_missing():
+  popup(tfg_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def sdr_missing():
+  popup(sdr_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def twofg_missing():
+  popup(twofg_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def vgp_missing():
+  popup(vgp_device_missing,title=on_device_error_title,error=True,blocking=False)
+  halt
+  end 
+  def on_portclose_javaSocket():
+  socket_close("javaSocket")
+  on_portopened_javaSocket=False
+  end 
+  def on_portopen_javaSocket():
+  on_portclose_javaSocket()
+  on_portopened_javaSocket=socket_open("127.0.0.1",44005,"javaSocket")
+  if not on_portopened_javaSocket:
+  textmsg(on_java_comm_error_textmsg_title,on_java_comm_controlsocket_open_error)
+  popup(on_java_comm_socket_open_error,title=on_java_comm_error_title,error=True,blocking=False)
+  halt
+  end 
+  end 
+  def on_rtde_feed_close():
+  socket_close("rtdeFeed")
+  on_rtde_feed_opened=False
+  end 
+  def on_rtde_feed_open():
+  on_rtde_feed_close()
+  on_rtde_feed_opened=socket_open(on_device_ip,on_device_socket_port,"rtdeFeed")
+  if not on_rtde_feed_opened:
+  on_rtde_feed_opened=socket_open(on_device_ip,on_device_socket_port,"rtdeFeed")
+  end 
+  if not on_rtde_feed_opened:
+  textmsg(on_rtde_feed_error_textmsg_title,on_rtde_feed_open_error_textmsg)
+  popup(on_rtde_feed_open_error,title=on_rtde_feed_error_title,error=True,blocking=False)
+  halt
+  end 
+  end 
+  def on_dataRead():
+  enter_critical
+  local reg_offset_float=ON_BASE_SHIFT_FLOAT
+  floatRegDummy=read_input_float_register(reg_offset_float+0)
+  on_speedVect[0]=floatRegDummy
+  floatRegDummy=read_input_float_register(reg_offset_float+1)
+  on_speedVect[1]=floatRegDummy
+  floatRegDummy=read_input_float_register(reg_offset_float+2)
+  on_speedVect[2]=floatRegDummy
+  floatRegDummy=read_input_float_register(reg_offset_float+3)
+  on_speedVect[3]=floatRegDummy
+  floatRegDummy=read_input_float_register(reg_offset_float+4)
+  on_speedVect[4]=floatRegDummy
+  floatRegDummy=read_input_float_register(reg_offset_float+5)
+  on_speedVect[5]=floatRegDummy
+  exit_critical
+  end 
+  def on_set_rtde_watchdog(updateHz=5,ftWD=False,gripperWD=-1):
+  local update_str=str_cat(" watchdog set to [Hz]: ",updateHz)
+  if ftWD:
+  watchdog_int_reg_str=str_cat("input_int_register_",0+ON_BASE_SHIFT_INT)
+  rtde_set_watchdog(watchdog_int_reg_str,updateHz,"stop")
+  if ON_DEBUG_LOG:
+  textmsg(watchdog_int_reg_str,update_str)
+  end 
+  end 
+  if not(gripperWD<0):
+  if(gripperWD==ON_DI_SINGLE or gripperWD==ON_DI_PRIMARY or gripperWD==ON_DI_DUAL):
+  watchdog_int_reg_str=str_cat("input_int_register_",ON_BASE_SHIFT_INT+ON_COMMON_SHIFT_INT)
+  rtde_set_watchdog(watchdog_int_reg_str,updateHz,"stop")
+  if ON_DEBUG_LOG:
+  textmsg(watchdog_int_reg_str,update_str)
+  end 
+  end 
+  if(gripperWD==ON_DI_SECONDARY or gripperWD==ON_DI_DUAL):
+  watchdog_int_reg_str=str_cat("input_int_register_",ON_BASE_SHIFT_INT+ON_COMMON_SHIFT_INT+ON_DEVICE_SHIFT_INT)
+  rtde_set_watchdog(watchdog_int_reg_str,updateHz,"stop")
+  if ON_DEBUG_LOG:
+  textmsg(watchdog_int_reg_str,update_str)
+  end 
+  end 
+  end 
+  end 
+  def on_speedVect_get():
+  return[on_speedVect[0],on_speedVect[1],on_speedVect[2],on_speedVect[3],on_speedVect[4],on_speedVect[5]]
+  end 
+  def on_speedDC_get():
+  local speedExtra=ON_ZERO6D
+  if on_speedl_for_depthcompensation:
+  speedExtra=[on_speedDC[0],on_speedDC[1],on_speedDC[2],on_speedDC[3],on_speedDC[4],on_speedDC[5]]
+  end 
+  return speedExtra
+  end 
+  def on_speedDC_set(speedDC):
+  on_speedDC=[speedDC[0],speedDC[1],speedDC[2],speedDC[3],speedDC[4],speedDC[5]]
+  end 
+  def on_speedGecko_get():
+  local speedExtra=ON_ZERO6D
+  if on_speedl_for_gecko:
+  speedExtra=[on_speedGecko[0],on_speedGecko[1],on_speedGecko[2],on_speedGecko[3],on_speedGecko[4],on_speedGecko[5]]
+  end 
+  return speedExtra
+  end 
+  def on_speedGecko_set(speedGecko):
+  on_speedGecko=[speedGecko[0],speedGecko[1],speedGecko[2],speedGecko[3],speedGecko[4],speedGecko[5]]
+  end 
+  thread on_dataRead_thread():
+  if ON_DEBUG_LOG:
+  textmsg("Starting on_dataRead thread")
+  end 
+  while on_dataRead_running:
+  sync()
+  on_dataRead()
+  end 
+  if ON_DEBUG_LOG:
+  textmsg("Stopping on_dataRead thread")
+  end 
+  end 
+  
+  #======    End of OnRobot Interface    ======#
+  #======    OnRobot QC Setup Tool Connector    ======#
+  
+  def tc_setup_tool():
+  if ON_DEBUG_LOG:
+  textmsg("QC Setup Tool Connector start...")
+  end 
+  set_tool_voltage(24)
+  
+  set_tool_communication(True,1000000,2,1,1.5,3.5)
+  
+  if ON_DEBUG_LOG:
+  textmsg("QC Setup Tool Connector end.")
+  end 
+  end 
+  
+  #======    End of OnRobot QC Setup Tool Connector    ======#
+  #======    OnRobot TCP Messages    ======#
+  
+  on_tcp_log_msg_default="OnRobot: 로봇 TCP 오프셋 설정:"
+  on_tcp_log_msg_primary="OnRobot: 로봇 TCP 오프셋 주 설정:"
+  on_tcp_log_msg_secondary="OnRobot: 로봇 TCP 오프셋 보조 설정:"
+  
+  #======    End of OnRobot TCP Messages    ======#
+  #======    OnRobot TCP    ======#
+  
+  on_tcp_offset_actual=ON_ZEROFRAME
+  on_tcp_offset_primary=ON_ZEROFRAME
+  on_tcp_static_primary=ON_ZEROFRAME
+  on_tcp_dynamic_primary=ON_ZEROFRAME
+  on_tcp_vision_primary=ON_ZEROFRAME
+  on_tcp_qc_primary=ON_ZEROFRAME
+  on_tcp_base_primary=ON_ZEROFRAME
+  on_tcp_gripper_static_primary=ON_ZEROFRAME
+  on_tcp_tool_primary=ON_ZEROFRAME
+  on_tcp_gripper_dynamic_primary=ON_ZEROFRAME
+  on_tcp_gripper_primary=ON_ZEROFRAME
+  on_tcp_offset_secondary=ON_ZEROFRAME
+  on_tcp_static_secondary=ON_ZEROFRAME
+  on_tcp_dynamic_secondary=ON_ZEROFRAME
+  on_tcp_vision_secondary=ON_ZEROFRAME
+  on_tcp_qc_secondary=ON_ZEROFRAME
+  on_tcp_base_secondary=ON_ZEROFRAME
+  on_tcp_gripper_static_secondary=ON_ZEROFRAME
+  on_tcp_tool_secondary=ON_ZEROFRAME
+  on_tcp_gripper_dynamic_secondary=ON_ZEROFRAME
+  on_tcp_gripper_secondary=ON_ZEROFRAME
+  def on_tcp_update_primary():
+  if ON_DEBUG_LOG:
+  textmsg("TCP Update Primary start..")
+  end 
+  on_tcp_gripper_dynamic_primary=p[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  enter_critical
+  on_tcp_dynamic_primary=pose_trans(on_tcp_static_primary,on_tcp_gripper_dynamic_primary)
+  on_tcp_offset_primary=pose_trans(on_tcp_dynamic_primary,on_tcp_tool_primary)
+  exit_critical
+  if ON_DEBUG_LOG:
+  textmsg("TCP Update Primary end.")
+  end 
+  end 
+  def on_tcp_init_primary():
+  if ON_DEBUG_LOG:
+  textmsg("TCP Init Primary start..")
+  end 
+  enter_critical
+  on_tcp_base_primary=pose_trans(on_tcp_vision_primary,on_tcp_qc_primary)
+  on_tcp_static_primary=pose_trans(on_tcp_base_primary,on_tcp_gripper_static_primary)
+  exit_critical
+  on_tcp_update_primary()
+  if ON_DEBUG_LOG:
+  textmsg("TCP Init Primary end.")
+  end 
+  end 
+  def on_tcp_offset_set(TCP_offset):
+  if ON_DEBUG_LOG:
+  textmsg("TCP Offset set started!")
+  end 
+  on_tcp_offset_send(TCP_offset)
+  if(on_follow_tcp):
+  set_tcp(TCP_offset)
+  end 
+  on_robot_TCP_offset=TCP_offset
+  if ON_DEBUG_LOG:
+  textmsg("TCP Offset set to: ",on_robot_TCP_offset)
+  end 
+  end 
+  def on_tcp_offset_forced_set_actual(isPrimary=True):
+  if(not on_follow_tcp):
+  
+  local tcp_log_msg=on_tcp_log_msg_default
+  
+  textmsg(tcp_log_msg,on_tcp_offset_actual)
+  set_tcp(on_tcp_offset_actual)
+  end 
+  end 
+  def on_tcp_update(isPrimary=True):
+  on_tcp_update_primary()
+  
+  on_tcp_set_actual_to(isPrimary)
+  end 
+  def on_tcp_set_actual_to(isPrimary=True):
+  
+  on_tcp_offset_actual=on_tcp_offset_primary
+  if(on_follow_tcp):
+  textmsg(on_tcp_log_msg_default,on_tcp_offset_actual)
+  end 
+  
+  on_tcp_active_is_primary=isPrimary
+  on_tcp_offset_set(on_tcp_offset_actual)
+  end 
+  def on_tcp_update_tool_primary(tool_offset):
+  if ON_DEBUG_LOG:
+  textmsg("TCP Update Tool Primary start..")
+  end 
+  on_tcp_tool_primary=tool_offset
+  on_tcp_update_primary()
+  if ON_DEBUG_LOG:
+  textmsg("TCP Update Tool Primary end.")
+  end 
+  end 
+  def on_tcp_tool_rpy_get(xyz=[0.0,0.0,0.0],rpy=[0.0,0.0,0.0]):
+  local rotvec=rpy2rotvec(rpy)
+  local tool_offset=p[xyz[0],xyz[1],xyz[2],rotvec[0],rotvec[1],rotvec[2]]
+  return tool_offset
+  end 
+  
+  def on_tcp_update_tool(tool_offset,tool_index=0):
+  if ON_DEBUG_LOG:
+  textmsg("TCP Update Tool start..")
+  end 
+  if(tool_index!=ON_DI_SECONDARY):
+  on_tcp_update_tool_primary(tool_offset)
+  local isPrimary=True
+  
+  end 
+  on_tcp_set_actual_to(isPrimary)
+  if ON_DEBUG_LOG:
+  textmsg("TCP Update Tool end.")
+  end 
+  end 
+  def on_get_tcp_for(tool_index):
+  if tool_index==ON_DI_SECONDARY:
+  local actual_tcp=on_tcp_static_secondary
+  else:
+  local actual_tcp=on_tcp_static_primary
+  end 
+  return actual_tcp
+  end 
+  
+  #======    End of OnRobot TCP    ======#
+  #======    OnRobot Payload Messages    ======#
+  
+  on_mass_log_msg="OnRobot: 로봇 유효 하중 크기 설정:"
+  on_cog_log_msg="OnRobot: 로봇 유효 하중 무게 중심 설정:"
+  
+  #======    End of OnRobot Payload Messages    ======#
+  #======    OnRobot Payload    ======#
+  
+  on_cog_actual=ON_ZEROFRAME
+  on_mass_actual=0.0
+  on_cog_primary=ON_ZEROFRAME
+  on_cog_L1L2_primary=ON_ZEROFRAME
+  on_mass_primary=0.0
+  on_mass_L1L2_primary=0.0
+  on_cog_vision_primary=ON_ZEROFRAME
+  on_cog_qc_primary=ON_ZEROFRAME
+  on_cog_base_primary=ON_ZEROFRAME
+  on_cog_gripper_primary=ON_ZEROFRAME
+  on_cog_tool_primary=ON_ZEROFRAME
+  on_mass_vision_primary=0.0
+  on_mass_qc_primary=0.0
+  on_mass_base_primary=0.0
+  on_mass_gripper_primary=0.0
+  on_mass_tool_primary=0.0
+  on_cog_secondary=ON_ZEROFRAME
+  on_mass_secondary=0.0
+  on_cog_gripper_secondary=ON_ZEROFRAME
+  on_mass_gripper_secondary=0.0
+  on_cog_tool_secondary=ON_ZEROFRAME
+  on_mass_tool_secondary=0.0
+  ON_LB2KG001=0.45359237/100
+  def on_payload_update_primary():
+  if ON_DEBUG_LOG:
+  textmsg("Payload Update Primary start..")
+  end 
+  enter_critical
+  on_mass_primary=on_mass_L1L2_primary+on_mass_tool_primary
+  local massL1L2L3Ratio=on_mass_tool_primary/on_mass_primary
+  local toolAbsCOG=pose_trans(on_tcp_dynamic_primary,on_cog_tool_primary)
+  toolAbsCOG=p[toolAbsCOG[0],toolAbsCOG[1],toolAbsCOG[2],0.0,0.0,0.0]
+  on_cog_primary=interpolate_pose(on_cog_L1L2_primary,toolAbsCOG,massL1L2L3Ratio)
+  on_cog_primary=p[on_cog_primary[0],on_cog_primary[1],on_cog_primary[2],0.0,0.0,0.0]
+  exit_critical
+  if ON_DEBUG_LOG:
+  textmsg("Payload Update Primary end.")
+  end 
+  end 
+  def on_payload_init_primary():
+  if ON_DEBUG_LOG:
+  textmsg("Payload Init Primary start..")
+  end 
+  enter_critical
+  on_mass_base_primary=on_mass_vision_primary+on_mass_qc_primary
+  local massL0L1Ratio=on_mass_qc_primary/on_mass_base_primary
+  on_mass_L1L2_primary=on_mass_base_primary+on_mass_gripper_primary
+  local massL1L2Ratio=on_mass_gripper_primary/on_mass_L1L2_primary
+  local qcAbsCOG=pose_trans(on_tcp_vision_primary,on_cog_qc_primary)
+  qcAbsCOG=p[qcAbsCOG[0],qcAbsCOG[1],qcAbsCOG[2],0.0,0.0,0.0]
+  on_cog_base_primary=interpolate_pose(on_cog_vision_primary,qcAbsCOG,massL0L1Ratio)
+  on_cog_base_primary=p[on_cog_base_primary[0],on_cog_base_primary[1],on_cog_base_primary[2],0.0,0.0,0.0]
+  local gripperAbsCOG=pose_trans(on_tcp_base_primary,on_cog_gripper_primary)
+  gripperAbsCOG=p[gripperAbsCOG[0],gripperAbsCOG[1],gripperAbsCOG[2],0.0,0.0,0.0]
+  on_cog_L1L2_primary=interpolate_pose(on_cog_base_primary,gripperAbsCOG,massL1L2Ratio)
+  on_cog_L1L2_primary=p[on_cog_L1L2_primary[0],on_cog_L1L2_primary[1],on_cog_L1L2_primary[2],0.0,0.0,0.0]
+  exit_critical
+  on_payload_update_primary()
+  if ON_DEBUG_LOG:
+  textmsg("Payload Init Primary end.")
+  end 
+  end 
+  def on_payload_update():
+  on_payload_update_primary()
+  
+  on_mass_actual =on_mass_primary
+  on_cog_actual=on_cog_primary
+  
+  on_payload_set_actual()
+  end 
+  def on_payload_set_actual():
+  
+  on_mass_actual =on_mass_primary
+  on_cog_actual=on_cog_primary
+  
+  local CoG=[on_cog_actual[0],on_cog_actual[1],on_cog_actual[2]]
+  on_payload_set(on_mass_actual,CoG)
+  end 
+  def on_payload_update_tool_primary(tool_mass=0,tool_cog=[0.0,0.0,0.0]):
+  if ON_DEBUG_LOG:
+  textmsg("Payload Update Tool Primary start..")
+  end 
+  on_cog_tool_primary=p[tool_cog[0],tool_cog[1],tool_cog[2],0.0,0.0,0.0]
+  on_mass_tool_primary=tool_mass
+  on_payload_update_primary()
+  if ON_DEBUG_LOG:
+  textmsg("Payload Update Tool Primary end.")
+  end 
+  end 
+  def on_payload_set(mass,CoG):
+  if ON_DEBUG_LOG:
+  textmsg("Payload set started!")
+  end 
+  local center_of_gravity=[CoG[0],CoG[1],CoG[2]]
+  on_payload_send(center_of_gravity,mass)
+  if(on_isMetric):
+  local roundedMass=floor(mass*100+0.5)/100
+  else:
+  local roundedMass=floor(mass/ON_LB2KG001+0.5)*ON_LB2KG001
+  end 
+  set_payload(roundedMass,center_of_gravity)
+  on_mass_actual=roundedMass
+  on_cog_actual=p[CoG[0],CoG[1],CoG[2],0.0,0.0,0.0]
+  if ON_DEBUG_LOG:
+  textmsg("Payload mass, CoG set to: ",str_cat(str_cat(mass,", "),CoG))
+  end 
+  end 
+  
+  def on_payload_update_secondary():
+  end 
+  def on_payload_init_secondary():
+  end 
+  
+  def on_payload_update_tool(tool_mass,tool_cog=[0.0,0.0,0.0],tool_index=0):
+  if ON_DEBUG_LOG:
+  textmsg("Payload Update Tool start..")
+  end 
+  if(tool_index!=ON_DI_SECONDARY):
+  on_cog_tool_primary=p[tool_cog[0],tool_cog[1],tool_cog[2],0.0,0.0,0.0]
+  on_mass_tool_primary=tool_mass
+  else:
+  on_cog_tool_secondary=p[tool_cog[0],tool_cog[1],tool_cog[2],0.0,0.0,0.0]
+  on_mass_tool_secondary=tool_mass
+  end 
+  on_payload_update()
+  if ON_DEBUG_LOG:
+  textmsg("Payload Update Tool end.")
+  end 
+  end 
+  def on_payload_get_cog2tcp_tool(tool_index=0):
+  if(tool_index!=ON_DI_SECONDARY):
+  local cog_tool=[on_tcp_tool_primary[0],on_tcp_tool_primary[1],on_tcp_tool_primary[2]]
+  else:
+  local cog_tool=[on_tcp_tool_secondary[0],on_tcp_tool_secondary[1],on_tcp_tool_secondary[2]]
+  end 
+  return cog_tool
+  end 
+  
+  #======    End of OnRobot Payload    ======#
+  #======    OnRobot QC TCP    ======#
+  
+  onrobotmini=0
+  
+  def on_tcp_offset_send(TCP_offset):
+  on_robot_TCP_offset=TCP_offset
+  end 
+  def on_payload_send(CoG,mass):
+  on_robot_payload_cog=CoG
+  on_robot_payload_mass=mass
+  end 
+  
+  
+  #======    End of OnRobot QC TCP    ======#
+  #======    OnRobot  Speedl    ======#
+  
+  on_speedl_thread_handler=0
+  on_speedl_is_enabled=False
+  on_speedl_is_running=False
+  on_speedl_acc=0.0
+  ft_speedl_hg_caranteen_reached=False
+  ft_speedl_hg_caranteen_safemode=False
+  on_speedl_for_ftcontrol=False
+  on_speedl_for_move=False
+  on_speedl_for_handguide=False
+  on_speedl_for_insertpart=False
+  on_speedl_for_depthcompensation=False
+  on_speedl_for_center=False
+  on_speedl_for_gecko=False
+  on_speedl_acc=10000.0 
+  on_speedl_acc_to_zero=3.0 
+  ON_SPEEDL_FTCONTROL=1
+  ON_SPEEDL_HANDGUIDE=2
+  ON_SPEEDL_TRAJECTORY=3
+  ON_SPEEDL_MOVE=ON_SPEEDL_TRAJECTORY
+  ON_SPEEDL_INSERTPART=4
+  ON_SPEEDL_DEPTHCOMP=5
+  ON_SPEEDL_CENTER=6
+  ON_SPEEDL_GECKO=7
+  def on_speedl_add_extra(speedBase,speedExtra):
+  speedSum=ON_ZERO6D
+  speedBaseP=p[speedBase[0],speedBase[1],speedBase[2],speedBase[3],speedBase[4],speedBase[5]]
+  speedExtraP=p[speedExtra[0],speedExtra[1],speedExtra[2],speedExtra[3],speedExtra[4],speedExtra[5]]
+  speedSumP=pose_add(speedExtraP,speedBaseP)
+  speedSum=[speedSumP[0],speedSumP[1],speedSumP[2],speedSumP[3],speedSumP[4],speedSumP[5]]
+  return speedSum
+  end 
+  
+  thread on_speedl_thread():
+  if ON_DEBUG_LOG:
+  textmsg("Speedl thread started..")
+  end 
+  enter_critical
+  on_speedl_is_running=True
+  on_speedl_is_enabled=True
+  exit_critical
+  on_speedL=ON_ZERO6D
+  on_speedL_last=ON_ZERO6D
+  
+  while on_speedl_is_running:
+  on_speedBase=on_speedVect_get()
+  on_speedL=on_speedBase
+  
+  
+  
+  if on_speedl_is_enabled:
+  if(on_speedL==ON_ZERO6D):
+  on_speedL=[on_speedL_last[0]/100,on_speedL_last[1]/100,on_speedL_last[2]/100,on_speedL_last[3]/100,on_speedL_last[4]/100,on_speedL_last[5]/100]
+  end
+  speedl(on_speedL,a=on_speedl_acc,t=0.001)
+  else:
+  speedl(ON_ZERO6D,a=on_speedl_acc_to_zero,t=0.001)
+  end 
+  on_speedL_last=on_speedL
+  end 
+  
+  on_speedL=ON_ZERO6D
+  if ON_DEBUG_LOG:
+  textmsg("Speedl thread ended.")
+  end 
+  end 
+  def on_speedl_integer_get():
+  local speedl_integer=binary_list_to_integer([on_speedl_for_ftcontrol,on_speedl_for_handguide,on_speedl_for_move,on_speedl_for_insertpart,on_speedl_for_depthcompensation,on_speedl_for_center,on_speedl_for_gecko])
+  return speedl_integer
+  end 
+  def on_speedl_start_for(speedl_id):
+  if(speedl_id==ON_SPEEDL_FTCONTROL):
+  on_speedl_for_ftcontrol=True
+  elif(speedl_id==ON_SPEEDL_HANDGUIDE):
+  on_speedl_for_handguide=True
+  elif(speedl_id==ON_SPEEDL_TRAJECTORY):
+  on_speedl_for_move=True
+  elif(speedl_id==ON_SPEEDL_INSERTPART):
+  on_speedl_for_insertpart=True
+  elif(speedl_id==ON_SPEEDL_DEPTHCOMP):
+  on_speedl_for_depthcompensation=True
+  elif(speedl_id==ON_SPEEDL_CENTER):
+  on_speedl_for_center=True
+  elif(speedl_id==ON_SPEEDL_GECKO):
+  on_speedl_for_gecko=True
+  else:
+  textmsg("Unknown Start speedl ID received: ",speedl_id)
+  end 
+  local speedl_integer=on_speedl_integer_get()
+  if not(speedl_integer==0):
+  if not on_speedl_is_running:
+  on_speedl_thread_handler=run on_speedl_thread()
+  end 
+  end 
+  return on_speedl_is_running
+  end 
+  def on_speedl_stop_for(speedl_id,brake=10,brakeRot=10):
+  if(speedl_id==ON_SPEEDL_FTCONTROL):
+  on_speedl_for_ftcontrol=False
+  elif(speedl_id==ON_SPEEDL_HANDGUIDE):
+  on_speedl_for_handguide=False
+  elif(speedl_id==ON_SPEEDL_TRAJECTORY):
+  on_speedl_for_move=False
+  elif(speedl_id==ON_SPEEDL_INSERTPART):
+  on_speedl_for_insertpart=False
+  elif(speedl_id==ON_SPEEDL_DEPTHCOMP):
+  on_speedl_for_depthcompensation=False
+  on_speedDC_set(ON_ZERO6D)
+  elif(speedl_id==ON_SPEEDL_CENTER):
+  on_speedl_for_center=False
+  elif(speedl_id==ON_SPEEDL_GECKO):
+  on_speedl_for_gecko=False
+  on_speedGecko_set(ON_ZERO6D)
+  else:
+  textmsg("Unknown Stop speedl ID received: ",speedl_id)
+  end 
+  local speedl_integer=on_speedl_integer_get()
+  if(speedl_integer==0):
+  if(on_speedl_is_running):
+  kill on_speedl_thread_handler
+  enter_critical
+  on_speedl_is_running=False
+  exit_critical
+  
+  end 
+  if ON_DEBUG_LOG:
+  textmsg("Speedl thread stopped")
+  end 
+  stopl(brake,brakeRot)
+  end 
+  return on_speedl_is_running
+  end 
+  def on_speedl_pause():
+  on_speedl_is_enabled=False
+  return on_speedl_integer_get()
+  end 
+  def on_speedl_resume():
+  on_speedl_is_enabled=True
+  return on_speedl_integer_get()
+  end 
+  def on_wait_ms(time_ms):
+  local sync_time=ceil(norm(time_ms/2.0))
+  while(sync_time>0):
+  sync_time=sync_time-1
+  sync()
+  end
+  end
+  
+  #======    End of OnRobot  Speedl    ======#
+  textmsg(on_devices_primary_log, ": Quick Changer + QC Tool 면 + [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]")
+  on_install_tcp = True
+  on_follow_tcp = True
+  on_tcp_active_is_primary = True
+  on_tcp_vision_primary = p[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  on_cog_vision_primary = p[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  on_mass_vision_primary = 0.0
+  on_tcp_qc_primary = p[0.0, 0.0, 0.0136, 0.0, 0.0, 0.0]
+  on_cog_qc_primary = p[0.0, 0.0, 0.004, 0.0, 0.0, 0.0]
+  on_mass_qc_primary = 0.06
+  on_tcp_gripper_static_primary = p[0.0, 0.0, 0.017, 0.0, 0.0, 0.0]
+  on_cog_gripper_primary = p[0.0, 0.0, 0.002, 0.0, 0.0, 0.0]
+  on_mass_gripper_primary = 0.14
+  on_tcp_tool_primary = p[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  on_cog_tool_primary = p[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  on_mass_tool_primary = 0.0
+  #======    OnRobot Run    ======#
+  
+  textmsg(on_xmlrpc_start_ip,on_device_ip)
+  on_portopen_javaSocket()
+  sync()
+  on_rtde_feed_open()
+  sync()
+  local gripperWDs=binary_list_to_integer(on_gripper)
+  if gripperWDs==0:
+  gripperWDs=-1
+  else:
+  gripperWDs=floor(gripperWDs/2)
+  end 
+  on_set_rtde_watchdog(updateHz=0.2,ftWD=on_ft,gripperWD=gripperWDs)
+  sync()
+  on_dataRead_running=True
+  sync()
+  on_dataRead_thrd=run on_dataRead_thread()
+  sync()
+  on_tcp_init_primary()
+  on_payload_init_primary()
+  
+  on_tcp_set_actual_to(on_tcp_active_is_primary)
+  if(on_follow_tcp):
+  on_payload_set_actual()
+  end 
+  
+  #======    End of OnRobot Run    ======#
+  #======    OnRobot QC Start    ======#
+  
+  if(on_toolConnector):
+  tc_setup_tool()
+  end 
+  sync()
+  
+  #======    End of OnRobot QC Start    ======#
+  # end: URCap Installation Node
+  global u50920u51060u54252u51064u53944_1_p=p[.223574061882, -.362955357340, .466799442528, -.000020888625, -2.221438645805, 2.221361880599]
+  global u50920u51060u54252u51064u53944_1_q=[-0.49833900133241826, -2.053704877892965, -1.022630214691162, -0.06532986581835942, 0.4982883930206299, -18.849524211867738]
+  $ 1 "BeforeStart"
+  $ 2 "var_9≔get_actual_tcp_pose()"
+  global var_9= get_actual_tcp_pose ()
+  $ 3 "MoveL"
+  $ 4 "var_9" "breakAfter"
+  movel(var_9, a=1.2, v=0.25)
+  $ 5 "웨이포인트_1" "breakAfter"
+  movel(u50920u51060u54252u51064u53944_1_p, a=1.2, v=0.25)
+  $ 6 "var_9" "breakAfter"
+  movel(var_9, a=1.2, v=0.25)
+  $ 7 "스크립트: Feature.script"
+  ####
+  ####in Robotics.script by SBA
+  # convert from rotation matrix to rotation vector
+  ####
+  def rotmat2rotvec(rotmat):
+  
+    # array to matrix
+    r11 = rotmat[0]
+    r21 = rotmat[1]
+    r31 = rotmat[2]
+    r12 = rotmat[3]
+    r22 = rotmat[4]
+    r32 = rotmat[5]
+    r13 = rotmat[6]
+    r23 = rotmat[7]
+    r33 = rotmat[8]
+  
+    # rotation matrix to rotation vector
+    theta = acos((r11+r22+r33-1)/2)
+    sth = sin(theta)
+  
+    if ( (theta > d2r(179.99)) or (theta < d2r(-179.99)) ):
+      theta = d2r(180)
+      if (r21 < 0):
+        if (r31 < 0):
+          ux = sqrt((r11+1)/2)
+          uy = -sqrt((r22+1)/2)
+          uz = -sqrt((r33+1)/2)
+        else:
+          ux = sqrt((r11+1)/2)
+          uy = -sqrt((r22+1)/2)
+          uz = sqrt((r33+1)/2)
+        end
+      else:
+        if (r31 < 0):
+          ux = sqrt((r11+1)/2)
+          uy = sqrt((r22+1)/2)
+          uz = -sqrt((r33+1)/2)
+        else:
+          ux = sqrt((r11+1)/2)
+          uy = sqrt((r22+1)/2)
+          uz = sqrt((r33+1)/2)
+        end
+      end
+    else:
+      ux = (r32-r23)/(2*sth)
+      uy = (r13-r31)/(2*sth)
+      uz = (r21-r12)/(2*sth)
+    end
+  
+    rotvec = [(theta*ux),(theta*uy),(theta*uz)]
+  
+    return rotvec
+  end
+  ####
+  #####in Robotics.script by SBA
+  # cross product of two vectors u and v
+  ####
+  def cross_product(u, v):
+  
+    u1 = u[0]
+    u2 = u[1]
+    u3 = u[2]
+    v1 = v[0]
+    v2 = v[1]
+    v3 = v[2]
+  
+    s = [ (u2*v3-u3*v2), (u3*v1-u1*v3), (u1*v2-u2*v1) ]
+  
+    return s
+  end
+  ####
+  ## Line Feature를 생성 합니다
+  ## Y 좌표계 사용 용도
+  def get_feature_Line(p1, p2):
+  
+    d1 = [ p1[0], p1[1], p1[2] ]
+    d2 = [ p2[0]-p1[0], p2[1]-p1[1], p2[2]-p1[2] ]
+  
+    dx = cross_product(d1, d2)
+  
+    temp = norm(d2)
+    uy = [ d2[0]/temp, d2[1]/temp, d2[2]/temp ]
+    temp = norm(dx)
+    ux = [ dx[0]/temp, dx[1]/temp, dx[2]/temp ]
+  
+    uz = cross_product(ux, uy)
+  
+    #Z
+    #rotmat = [ uz[0], uz[1], uz[2], ux[0], ux[1], ux[2], uy[0], uy[1], uy[2] ]
+    #Y
+    rotmat = [ ux[0], ux[1], ux[2], uy[0], uy[1], uy[2], uz[0], uz[1], uz[2] ]
+    #X
+    #rotmat = [ uy[0], uy[1], uy[2], uz[0], uz[1], uz[2], ux[0], ux[1], ux[2] ]
+  
+    rotvec = rotmat2rotvec(rotmat)
+  
+    feature_plane = p[ p1[0], p1[1], p1[2], rotvec[0], rotvec[1], rotvec[2] ]
+  
+    return feature_plane
+  end
+  ## WP1,2 간의 수직 거리를 반환 합니다
+  ## 최저 거리가 구해짐
+  ## Pose_dist는 오리엔테이션을 고려한 거리값이 구해짐
+  def dis_vertical(p1,p2):
+    line_F = get_feature_Line(p1, p2)
+    return line_F[1]
+  end
+  
+  ## WP1의 위치에서 WP2 을 수직으로 바라보는 위치의 결과를 반환 합니다.
+  def pose_vertical(p1,p2):
+    line_F = get_feature_Line(p1, p2)
+    line_F = pose_trans(line_F,p[0,0,0,d2r(-90),0,0])
+    return pose_trans(line_F,p[0,0,0,0,0,d2r(180)])
+  end
+  
+  ## same as changing feature in Move command
+  ## Set offset into Plane and move position by it
+  ## 플레인에 오프셋을 먹인 후 포즈를 이동 합니다.
+  def plane_offset(fun_pose,p_offset,fun_plane=p[0,0,0,0,0,0]):
+    fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+    fun_plane = pose_trans(fun_plane,p[p_offset[0],p_offset[1],p_offset[2],0,0,0])
+    fun_p_result = pose_trans(pose_trans(fun_plane,p[0,0,0,p_offset[3],p_offset[4],p_offset[5]]),fun_p_feature)
+    return fun_p_result
+  end
+  
+  ## Move pose by offset of fun_plane (RPY)
+  ## 플레인 기준으로 오프셋을 얻은 후 오프셋 만큼 포즈를 이동합니다.
+  ## Plane_offset 과의 차이
+  ## Plane_offset은 Plane을 먼저 변경 하고 오프셋 적용
+  ## Feature_offset은 기존 Plane 대비 Offset을 포즈에 적용
+  ## Plane_offset은 이동명령어에서 Plane 기준으로 티칭을 해놓고 Plane을 변경해서 이동하라고 한 것과 결과가 같음
+  ## Feature_Offset은 fun_pose 위치에서 이동탭을 들어가고 Plane 좌표계 기준으로 offset 만큼 더해서 움직이라고 하면 결과가 같음.
+  def feature_offset(fun_pose,fun_offset,fun_plane=p[0,0,0,0,0,0]):
+    fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+    fun_offrot = rotvec2rpy([fun_p_feature[3],fun_p_feature[4],fun_p_feature[5]])
+    fun_offset = p[fun_offset[0],fun_offset[1],fun_offset[2],fun_offrot[0]+fun_offset[3],fun_offrot[1]+fun_offset[4],fun_offrot[2]+fun_offset[5]]
+    fun_offset_p = p[fun_offset[0],fun_offset[1],fun_offset[2],0,0,0]
+    fun_offrpy_rot = rpy2rotvec([fun_offset[3],fun_offset[4],fun_offset[5]])
+    fun_offset_rot = p[0,0,0,fun_offrpy_rot[0],fun_offrpy_rot[1],fun_offrpy_rot[2]]
+    fun_cal_p = pose_trans(fun_plane,pose_trans(fun_offset_p,fun_p_feature))
+    fun_cal_rot = pose_trans(fun_plane,fun_offset_rot)
+    result_cal = p[fun_cal_p[0],fun_cal_p[1],fun_cal_p[2],fun_cal_rot[3],fun_cal_rot[4],fun_cal_rot[5]]
+    return result_cal
+  end
+  ## Plane 기준 현재 위치 값을 반환 합니다.
+  def get_feature_pose(fun_pose,fun_plane=p[0,0,0,0,0,0]):
+    fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+    return fun_p_feature
+  end
+  ## 툴 좌표계 기준 오프셋을 줍니다. (RPY)
+  ## Pose_trans와의 차이는 이동탭에서 툴좌표계 기준으로 Offset 만큼 움직이라고 한 것과 같음
+  ## 참고로 Pose_trans은 이동탭에서 이동하란 것과 결과가 다름
+  def feature_tool_offset(fun_pose,fun_offset):
+    fun_pose_p = p[fun_pose[0],fun_pose[1],fun_pose[2],0,0,0]
+    fun_pose_rot = p[0,0,0,fun_pose[3],fun_pose[4],fun_pose[5]]
+    fun_plane = pose_trans((fun_pose_rot),fun_pose_p)
+    fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+    fun_offrot = rotvec2rpy([fun_p_feature[3],fun_p_feature[4],fun_p_feature[5]])
+    fun_offset = p[fun_offset[0],fun_offset[1],fun_offset[2],fun_offrot[0]+fun_offset[3],fun_offrot[1]+fun_offset[4],fun_offrot[2]+fun_offset[5]]
+    fun_offset_p = p[fun_offset[0],fun_offset[1],fun_offset[2],0,0,0]
+    fun_offrpy_rot = rpy2rotvec([fun_offset[3],fun_offset[4],fun_offset[5]])
+    fun_offset_rot = p[0,0,0,fun_offrpy_rot[0],fun_offrpy_rot[1],fun_offrpy_rot[2]]
+    fun_cal_p = pose_trans(fun_plane,pose_trans(fun_offset_p,fun_p_feature))
+    fun_cal_rot = pose_trans(fun_plane,fun_offset_rot)
+    result_cal = p[fun_cal_p[0],fun_cal_p[1],fun_cal_p[2],fun_cal_rot[3],fun_cal_rot[4],fun_cal_rot[5]]
+    return result_cal
+  end
+  
+  def base_move(x_mm,y_mm,z_mm,rx,ry,rz,Time=0.02,Lookahead_time=0.05,Gain=300):
+    get_cp=get_actual_tcp_pose()
+    target_pose = pose_add(get_cp,p[x_mm/1000,y_mm/1000,z_mm/1000,d2r(rx),d2r(ry),d2r(rz)])
+    servoj(get_inverse_kin(target_pose),0,0,Time,Lookahead_time,Gain)
+  end
+  
+  def tool_move(x_mm,y_mm,z_mm,rx,ry,rz,Time=0.02,Lookahead_time=0.05,Gain=300):
+    get_cp=get_actual_tcp_pose()
+    target_pose = feature_tool_offset(get_cp,p[x_mm/1000,y_mm/1000,z_mm/1000,d2r(rx),d2r(ry),d2r(rz)])
+    servoj(get_inverse_kin(target_pose),0,0,Time,Lookahead_time,Gain)
+  end
+  
+  def cir_center(cir_radius,cir_speed=1,total_degree=360,start_degree=0,rotate_param=False):
+    center_pos = get_actual_tcp_pose()
+    cir_radius=cir_radius/1000
+    cir_speed=1 * cir_speed
+  
+    if (total_degree>=0):
+      dir=1
+    else:
+      dir=-1
+    end
+  
+    moving_degree=start_degree
+    target_p= pose_trans ( pose_trans (center_pos, p[0,0,0,0,0, d2r (moving_degree)]),p[cir_radius,0,0,0,0,0])
+    if(not rotate_param):
+      target_p=p[target_p[0],target_p[1],target_p[2],center_pos[3],center_pos[4],center_pos[5]]
+    end
+    movel(target_p,0.25,1)
+    while(moving_degree<start_degree+norm(total_degree) and moving_degree>start_degree-norm(total_degree) or pose_dist(get_actual_tcp_pose(),target_p)>0.002):
+      moving_degree=moving_degree+(cir_speed*dir)
+      if(moving_degree>start_degree+norm(total_degree)):
+        moving_degree = start_degree+norm(total_degree)
+      elif(moving_degree<start_degree-norm(total_degree)):
+        moving_degree=start_degree-norm(total_degree)
+      end
+      target_p= pose_trans ( pose_trans (center_pos, p[0,0,0,0,0, d2r (moving_degree)]),p[cir_radius,0,0,0,0,0])
+      if(not rotate_param):
+        target_p=p[target_p[0],target_p[1],target_p[2],center_pos[3],center_pos[4],center_pos[5]]
+      end
+      servoj(get_inverse_kin(target_p),0,0,0.1,0.1,300)
+    end
+  end
+  
+  def cir_nocenter(cir_radius,cir_speed=1,total_degree=360,start_degree=0,rotate_param=False):
+    center_pos = get_actual_tcp_pose()
+    center_pos_org = center_pos
+    cir_radius=cir_radius/1000
+    cir_speed=1 * cir_speed
+  
+    if (total_degree>=0):
+      dir=1
+    else:
+      dir=-1
+    end
+  
+    center_pos = pose_trans ( pose_trans (center_pos, p[0,0,0,0,0, d2r (start_degree)]),p[cir_radius,0,0,0,0,0])
+    start_degree = 180
+  
+    moving_degree=start_degree
+    target_p= pose_trans ( pose_trans (center_pos, p[0,0,0,0,0, d2r (moving_degree)]),p[cir_radius,0,0,0,0,0])
+    if(not rotate_param):
+      target_p=p[target_p[0],target_p[1],target_p[2],center_pos_org[3],center_pos_org[4],center_pos_org[5]]
+    end
+  
+    while(moving_degree<start_degree+norm(total_degree) and moving_degree>start_degree-norm(total_degree) or pose_dist(get_actual_tcp_pose(),target_p)>0.002):
+      moving_degree=moving_degree+(cir_speed*dir)
+      if(moving_degree>start_degree+norm(total_degree)):
+        moving_degree = start_degree+norm(total_degree)
+      elif(moving_degree<start_degree-norm(total_degree)):
+        moving_degree=start_degree-norm(total_degree)
+      end
+      target_p= pose_trans ( pose_trans (center_pos, p[0,0,0,0,0, d2r (moving_degree)]),p[cir_radius,0,0,0,0,0])
+      if(not rotate_param):
+        target_p=p[target_p[0],target_p[1],target_p[2],center_pos_org[3],center_pos_org[4],center_pos_org[5]]
+      end
+      servoj(get_inverse_kin(target_p),0,0,0.1,0.1,300)
+    end
+  end
+  
+  def cir_twopoint(wp1,wp2,cir_speed=1,total_degree=360,start_degree=0,rotate_param=False):
+    wp_center = interpolate_pose(wp1,wp2,0.5)
+    center_pos = wp_center
+    center_pos = p[center_pos[0],center_pos[1],center_pos[2],wp1[3],wp1[4],wp1[5]]
+    center_pos_org = center_pos
+    cir_radius=point_dist(center_pos, wp1)
+    cir_speed=1 * cir_speed
+  
+    zero_p = pose_trans ( pose_trans (center_pos, p[0,0,0,0,0, d2r (0)]),p[cir_radius,0,0,0,0,0])
+    zero_dif = point_dist(zero_p,wp1)
+    start_degree = r2d(2*asin(zero_dif/(2*cir_radius)))
+  
+    if (point_dist(pose_trans ( pose_trans (center_pos, p[0,0,0,0,0, d2r (start_degree)]),p[cir_radius,0,0,0,0,0]),wp1)>point_dist(pose_trans ( pose_trans (center_pos, p[0,0,0,0,0, d2r (-start_degree)]),p[cir_radius,0,0,0,0,0]),wp1)):
+      start_degree = -start_degree
+    end
+  
+    if (total_degree>=0):
+      dir=1
+    else:
+      dir=-1
+    end
+  
+    moving_degree=start_degree
+    target_p= pose_trans ( pose_trans (center_pos, p[0,0,0,0,0, d2r (moving_degree)]),p[cir_radius,0,0,0,0,0])
+    if(not rotate_param):
+      target_p=p[target_p[0],target_p[1],target_p[2],center_pos[3],center_pos[4],center_pos[5]]
+    end
+    movel(target_p,0.25,1)
+    while(moving_degree<start_degree+norm(total_degree) and moving_degree>start_degree-norm(total_degree) or pose_dist(get_actual_tcp_pose(),target_p)>0.002):
+      moving_degree=moving_degree+(cir_speed*dir)
+      if(moving_degree>start_degree+norm(total_degree)):
+        moving_degree = start_degree+norm(total_degree)
+      elif(moving_degree<start_degree-norm(total_degree)):
+        moving_degree=start_degree-norm(total_degree)
+      end
+      target_p= pose_trans ( pose_trans (center_pos, p[0,0,0,0,0, d2r (moving_degree)]),p[cir_radius,0,0,0,0,0])
+      if(not rotate_param):
+        target_p=p[target_p[0],target_p[1],target_p[2],center_pos[3],center_pos[4],center_pos[5]]
+      end
+      servoj(get_inverse_kin(target_p),0,0,0.1,0.1,300)
+    end
+  end
+  $ 8 "freedrive_mode()"
+  freedrive_mode()
+  $ 11 "u49828u47112u46300_1"
+  thread u49828u47112u46300_1():
+    while (True):
+      $ 12 "orgin≔get_feature_pose(웨이포인트_1,플레인_1)"
+      global orgin=get_feature_pose(u50920u51060u54252u51064u53944_1_p,u54540u47112u51064_1)
+      $ 14 "var_1≔p[-orgin[0],-orgin[1],-orgin[2],0,0,0]"
+      global var_1=p[-orgin[0],-orgin[1],-orgin[2],0,0,0]
+      $ 15 "var_5≔get_feature_pose(get_actual_tcp_pose(),플레인_1)"
+      global var_5=get_feature_pose( get_actual_tcp_pose (),u54540u47112u51064_1)
+      $ 16 "var_3≔rotvec2rpy([orgin[3],orgin[4],orgin[5]])"
+      global var_3=rotvec2rpy([orgin[3],orgin[4],orgin[5]])
+      $ 17 "var_org≔[r2d(var_3[0]),r2d(var_3[1]),r2d(var_3[2])]"
+      global var_org=[r2d(var_3[0]),r2d(var_3[1]),r2d(var_3[2])]
+      $ 18 "data≔feature_offset(var_5,var_1,플레인_1)"
+      global data=feature_offset(var_5,var_1,u54540u47112u51064_1)
+      $ 19 "var_6≔rotvec2rpy([data[3],data[4],data[5]])"
+      global var_6=rotvec2rpy([data[3],data[4],data[5]])
+      $ 20 "var_data≔[r2d(var_6[0]),r2d(var_6[1]),r2d(var_6[2])]"
+      global var_data=[r2d(var_6[0]),r2d(var_6[1]),r2d(var_6[2])]
+      $ 21 "var_diff≔[var_data[0]-var_org[0],var_data[1]-var_org[1],var_data[2]-var_org[2]]"
+      global var_diff=[var_data[0]-var_org[0],var_data[1]-var_org[1],var_data[2]-var_org[2]]
+      $ 22 "sync()"
+      sync()
+      $ 23 "write_port_register(128,data[0]*1000)"
+      write_port_register(128,data[0]*1000)
+      $ 24 "write_port_register(129,data[1]*1000)"
+      write_port_register(129,data[1]*1000)
+      $ 25 "write_port_register(130,data[2]*1000)"
+      write_port_register(130,data[2]*1000)
+      $ 26 "write_port_register(131,var_diff[0]*10)"
+      write_port_register(131,var_diff[0]*10)
+      $ 27 "write_port_register(132,var_diff[1]*10)"
+      write_port_register(132,var_diff[1]*10)
+      $ 28 "write_port_register(133,var_diff[2]*10)"
+      write_port_register(133,var_diff[2]*10)
+    end
+  end
+  threadId_u49828u47112u46300_1 = run u49828u47112u46300_1()
+  while (True):
+    $ 9 "로봇 프로그램"
+    $ 10 "기다림: 1.0"
+    sleep(1.0)
+  end
+end

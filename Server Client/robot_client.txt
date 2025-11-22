@@ -1,0 +1,44 @@
+ 프로그램
+   BeforeStart
+     MoveJ
+       웨이포인트_2
+     스크립트: Feature.script2.script
+     target_pos≔get_actual_tcp_pose()
+   로봇 프로그램
+     루프
+       servoj(get_inverse_kin(target_pos),0,0,0.1,0.1,300)
+     If  False 
+       MoveJ
+         웨이포인트_1
+   스레드_1
+     If MODBUS_1>32768
+       x≔(MODBUS_1-65535)/1000
+     Else
+       x≔(MODBUS_1)/1000
+     If MODBUS_2>32768
+       y≔(MODBUS_2-65535)/1000
+     Else
+       y≔(MODBUS_2)/1000
+     If MODBUS_3>32768
+       z≔(MODBUS_3-65535)/1000
+     Else
+       z≔(MODBUS_3)/1000
+     If MODBUS_4>32768
+       rx≔(MODBUS_4-65535)/10
+     Else
+       rx≔(MODBUS_4)/10
+     If MODBUS_5>32768
+       ry≔(MODBUS_5-65535)/10
+     Else
+       ry≔(MODBUS_5)/10
+     If MODBUS_6>32768
+       rz≔(MODBUS_6-65535)/10
+     Else
+       rz≔(MODBUS_6)/10
+     'If rx>180'
+     'If ry>180'
+     'If rz>180'
+     var_1≔rpy2rotvec([d2r(rx),d2r(ry),d2r(rz)])
+     data≔p[x,y,z,var_1[0],var_1[1],var_1[2]]
+     target_pos≔plane_offset(웨이포인트_2,data,플레인_1)
+     sync()

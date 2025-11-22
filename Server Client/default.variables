@@ -1,0 +1,6 @@
+#
+#Tue Apr 06 18:15:30 CEST 2021
+Move_To_pos=p[0, 0, 0, 0, 0, 0]
+Receive_Data=[9, 1003, 0, 0, 0, 0, 0, 0, 0, 0]
+MainData=p[0, 0, 0, 0, 0, 0]
+ServeData=p[0, 0, 0, 0, 0, 0]

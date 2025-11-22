@@ -1,0 +1,29 @@
+ 프로그램
+   BeforeStart
+     var_9≔get_actual_tcp_pose()
+     MoveL
+       var_9
+       웨이포인트_1
+       var_9
+     스크립트: Feature.script
+     freedrive_mode()
+   로봇 프로그램
+     기다림: 1.0
+   스레드_1
+     orgin≔get_feature_pose(웨이포인트_1,플레인_1)
+     'var_2≔pose_inv(orgin)'
+     var_1≔p[-orgin[0],-orgin[1],-orgin[2],0,0,0]
+     var_5≔get_feature_pose(get_actual_tcp_pose(),플레인_1)
+     var_3≔rotvec2rpy([orgin[3],orgin[4],orgin[5]])
+     var_org≔[r2d(var_3[0]),r2d(var_3[1]),r2d(var_3[2])]
+     data≔feature_offset(var_5,var_1,플레인_1)
+     var_6≔rotvec2rpy([data[3],data[4],data[5]])
+     var_data≔[r2d(var_6[0]),r2d(var_6[1]),r2d(var_6[2])]
+     var_diff≔[var_data[0]-var_org[0],var_data[1]-var_org[1],var_data[2]-var_org[2]]
+     sync()
+     write_port_register(128,data[0]*1000)
+     write_port_register(129,data[1]*1000)
+     write_port_register(130,data[2]*1000)
+     write_port_register(131,var_diff[0]*10)
+     write_port_register(132,var_diff[1]*10)
+     write_port_register(133,var_diff[2]*10)
